@@ -1,9 +1,32 @@
 package at.htlleonding;
 
+import at.htlleonding.Day01.Test;
+import at.htlleonding.Day01.TestProcessor;
+
+import java.nio.file.Path;
+import java.util.List;
+
 public class Main {
+	private static final List<BaseClass> mBaseClasses = List.of(
+		new Test(new TestProcessor())
+	);
+	
 	//needed for exec plugin to work
 	@SuppressWarnings({ "UnnecessaryModifier", "unused" })
 	public static void main(String[] args) {
-		System.out.println("Hello World");
+		BaseClass latestDay = mBaseClasses.getLast();
+		
+		System.out.println();
+		
+		latestDay.run();
+		latestDay.runTest(1);
+		latestDay.runTest(2);
+		
+		System.out.println();
+		
+		latestDay.runAny(1, Path.of("Day01/Part01/input.txt"));
+		latestDay.runAny(2, Path.of("Day01/Part02/input.txt"));
+		
+		System.out.println();
 	}
 }
