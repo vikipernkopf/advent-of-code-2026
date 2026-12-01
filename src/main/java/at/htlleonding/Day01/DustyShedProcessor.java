@@ -32,7 +32,22 @@ public class DustyShedProcessor implements IProcessor {
 	
 	@Override
 	public long calculatePartTwo(Path path) {
-		return 20;
+		List<Integer> input = parseInput(path);
+		
+		if (input.isEmpty()) {
+			return 0;
+		} else {
+			List<Integer> distinctIds = input.stream().distinct().toList();
+			List<Integer[]> idCounts = new ArrayList<>();
+			
+			distinctIds.forEach(id -> {
+				idCounts.add(new Integer[] { id, (int) input.stream().filter(in -> Objects.equals(in, id)).count() });
+			});
+			
+			idCounts.sort((a, b) -> Integer.compare(a[1], b[1]));
+			
+			return (long) idCounts.get(0)[0] * idCounts.get(1)[0] * idCounts.get(2)[0];
+		}
 	}
 	
 	private static List<Integer> parseInput(Path path) {
