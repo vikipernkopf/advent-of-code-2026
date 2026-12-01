@@ -1,14 +1,13 @@
 package at.htlleonding;
 
-import at.htlleonding.Day01.Test;
-import at.htlleonding.Day01.TestProcessor;
+import at.htlleonding.Day01.DustyShed;
+import at.htlleonding.Day01.DustyShedProcessor;
 
-import java.nio.file.Path;
 import java.util.List;
 
 public class Main {
 	private static final List<BaseClass> mBaseClasses = List.of(
-		new Test(new TestProcessor())
+		new DustyShed(new DustyShedProcessor())
 	);
 	
 	//needed for exec plugin to work
@@ -19,13 +18,13 @@ public class Main {
 		System.out.println();
 		
 		latestDay.run();
-		latestDay.runTest(1);
-		latestDay.runTest(2);
+		//latestDay.runTest(1);
+		//latestDay.runTest(2);
 		
 		System.out.println();
 		
-		latestDay.runAny(1, Path.of("Day01/Part01/input.txt"));
-		latestDay.runAny(2, Path.of("Day01/Part02/input.txt"));
+		//latestDay.runAny(1, Path.of("Day01/Part01/input.txt"));
+		//latestDay.runAny(2, Path.of("Day01/Part02/input.txt"));
 		
 		System.out.println();
 	}

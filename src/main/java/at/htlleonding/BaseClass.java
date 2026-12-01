@@ -4,7 +4,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class BaseClass {
-	private static final String FOLDER_PREFIX = "Day";
+	private static final String FOLDER_PREFIX = "src/main/resources/Day";
 	private static final String PART_PREFIX = "Part";
 	private static final List<String> PATHS = List.of("test.txt", "input.txt");
 	private final int mDay;
