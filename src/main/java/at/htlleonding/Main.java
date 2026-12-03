@@ -2,12 +2,15 @@ package at.htlleonding;
 
 import at.htlleonding.Day01.DustyShed;
 import at.htlleonding.Day01.DustyShedProcessor;
+import at.htlleonding.Day02.FulminatingFarmland;
+import at.htlleonding.Day02.FulminatingFarmlandProcessor;
 
 import java.util.List;
 
 public class Main {
 	private static final List<BaseClass> mBaseClasses = List.of(
-		new DustyShed(new DustyShedProcessor())
+			new DustyShed(new DustyShedProcessor()),
+			new FulminatingFarmland(new FulminatingFarmlandProcessor())
 	);
 	
 	//needed for exec plugin to work
@@ -18,6 +21,7 @@ public class Main {
 		System.out.println();
 		
 		latestDay.run();
+		
 		//latestDay.runTest(1);
 		//latestDay.runTest(2);
 		
