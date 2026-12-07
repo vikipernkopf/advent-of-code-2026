@@ -36,7 +36,13 @@ public class RhythmicFactoryProcessor implements IProcessor {
 	
 	@Override
 	public long calculatePartTwo(Path path) {
-		return 0;   
+		List<IOperation> operations = parseInput(path);
+		List<Long> results = new ArrayList<>();
+		long value = 0;
+		
+		getResult(value, operations, results);
+		
+		return results.stream().distinct().reduce(0L, Long::sum);
 	}
 	
 	private static List<IOperation> parseInput(Path path) {
@@ -73,5 +79,23 @@ public class RhythmicFactoryProcessor implements IProcessor {
 		}
 		
 		return operations;
+	}
+	
+	private static boolean isValidResult(long value, List<Long> results) {
+		return value < 10_000L && !results.contains(value);
+	}
+	
+	private static long getResult(long value, List<IOperation> operations, List<Long> results) {
+		if (!isValidResult(value, results)) {
+			return value;
+		}
+		
+		results.add(value);
+		
+		for (IOperation operation : operations) {
+			getResult(operation.apply(value), operations, results);
+		}
+		
+		return value;
 	}
 }
