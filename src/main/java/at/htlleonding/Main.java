@@ -8,6 +8,8 @@ import at.htlleonding.Day03.FoggyForest;
 import at.htlleonding.Day03.FoggyForestProcessor;
 import at.htlleonding.Day04.PerilousPier;
 import at.htlleonding.Day04.PerilousPierProcessor;
+import at.htlleonding.Day05.RhythmicFactory;
+import at.htlleonding.Day05.RhythmicFactoryProcessor;
 
 import java.util.List;
 
@@ -16,7 +18,8 @@ public class Main {
 		new DustyShed(new DustyShedProcessor()),
 		new FulminatingFarmland(new FulminatingFarmlandProcessor()),
 		new FoggyForest(new FoggyForestProcessor()),
-		new PerilousPier(new PerilousPierProcessor())
+		new PerilousPier(new PerilousPierProcessor()),
+		new RhythmicFactory(new RhythmicFactoryProcessor())
 	);
 
 	//needed for exec plugin to work
