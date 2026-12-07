@@ -6,14 +6,17 @@ import at.htlleonding.Day02.FulminatingFarmland;
 import at.htlleonding.Day02.FulminatingFarmlandProcessor;
 import at.htlleonding.Day03.FoggyForest;
 import at.htlleonding.Day03.FoggyForestProcessor;
+import at.htlleonding.Day04.PerilousPier;
+import at.htlleonding.Day04.PerilousPierProcessor;
 
 import java.util.List;
 
 public class Main {
 	private static final List<BaseClass> mBaseClasses = List.of(
-			new DustyShed(new DustyShedProcessor()),
-			new FulminatingFarmland(new FulminatingFarmlandProcessor()),
-			new FoggyForest(new FoggyForestProcessor())
+		new DustyShed(new DustyShedProcessor()),
+		new FulminatingFarmland(new FulminatingFarmlandProcessor()),
+		new FoggyForest(new FoggyForestProcessor()),
+		new PerilousPier(new PerilousPierProcessor())
 	);
 
 	//needed for exec plugin to work
