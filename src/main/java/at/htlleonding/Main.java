@@ -10,6 +10,8 @@ import at.htlleonding.Day04.PerilousPier;
 import at.htlleonding.Day04.PerilousPierProcessor;
 import at.htlleonding.Day05.RhythmicFactory;
 import at.htlleonding.Day05.RhythmicFactoryProcessor;
+import at.htlleonding.Day06.ObscuredAirfield;
+import at.htlleonding.Day06.ObscuredAirfieldProcessor;
 
 import java.util.List;
 
@@ -19,7 +21,8 @@ public class Main {
 		new FulminatingFarmland(new FulminatingFarmlandProcessor()),
 		new FoggyForest(new FoggyForestProcessor()),
 		new PerilousPier(new PerilousPierProcessor()),
-		new RhythmicFactory(new RhythmicFactoryProcessor())
+		new RhythmicFactory(new RhythmicFactoryProcessor()),
+		new ObscuredAirfield(new ObscuredAirfieldProcessor())
 	);
 
 	//needed for exec plugin to work

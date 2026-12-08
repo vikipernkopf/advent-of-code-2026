@@ -1,5 +1,6 @@
 package at.htlleonding.Day01;
 
+import at.htlleonding.BaseClass;
 import at.htlleonding.IProcessor;
 
 import java.io.IOException;
@@ -56,7 +57,7 @@ public class DustyShedProcessor implements IProcessor {
 			
 			return lines.stream().map(Integer::parseInt).toList();
 		} catch (IOException e) {
-			System.err.println("Error reading input file: " + e.getMessage());
+			System.err.println(BaseClass.ERROR_READING_INPUT_FILE + e.getMessage());
 			
 			return new ArrayList<>();
 		}

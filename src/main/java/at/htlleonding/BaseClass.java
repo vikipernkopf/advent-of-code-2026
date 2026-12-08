@@ -9,6 +9,7 @@ public class BaseClass {
 	private static final List<String> PATHS = List.of("test.txt", "input.txt");
 	private final int mDay;
 	private final IProcessor mProcessor;
+	public static final String ERROR_READING_INPUT_FILE = "Error reading input file: ";
 	
 	public BaseClass(IProcessor processor) {
 		mProcessor = processor;

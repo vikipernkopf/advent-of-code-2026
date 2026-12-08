@@ -1,5 +1,6 @@
 package at.htlleonding.Day05;
 
+import at.htlleonding.BaseClass;
 import at.htlleonding.IProcessor;
 
 import java.io.IOException;
@@ -45,13 +46,14 @@ public class RhythmicFactoryProcessor implements IProcessor {
 		return results.stream().distinct().reduce(0L, Long::sum);
 	}
 	
+	@SuppressWarnings("MagicCharacter")
 	private static List<IOperation> parseInput(Path path) {
 		String line;
 		
 		try {
 			line = Files.readString(path);
 		} catch (IOException e) {
-			System.err.println("Error reading input file: " + e.getMessage());
+			System.err.println(BaseClass.ERROR_READING_INPUT_FILE + e.getMessage());
 			
 			return new ArrayList<>();
 		}
@@ -85,9 +87,10 @@ public class RhythmicFactoryProcessor implements IProcessor {
 		return value < 10_000L && !results.contains(value);
 	}
 	
-	private static long getResult(long value, List<IOperation> operations, List<Long> results) {
+	@SuppressWarnings("BoundedWildcard")
+	private static void getResult(long value, List<IOperation> operations, List<Long> results) {
 		if (!isValidResult(value, results)) {
-			return value;
+			return;
 		}
 		
 		results.add(value);
@@ -95,7 +98,5 @@ public class RhythmicFactoryProcessor implements IProcessor {
 		for (IOperation operation : operations) {
 			getResult(operation.apply(value), operations, results);
 		}
-		
-		return value;
 	}
 }
