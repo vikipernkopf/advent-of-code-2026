@@ -12,6 +12,8 @@ import at.htlleonding.Day05.RhythmicFactory;
 import at.htlleonding.Day05.RhythmicFactoryProcessor;
 import at.htlleonding.Day06.ObscuredAirfield;
 import at.htlleonding.Day06.ObscuredAirfieldProcessor;
+import at.htlleonding.Day07.LavaFlows;
+import at.htlleonding.Day07.LavaFlowsProcessor;
 
 import java.util.List;
 
@@ -22,7 +24,8 @@ public class Main {
 		new FoggyForest(new FoggyForestProcessor()),
 		new PerilousPier(new PerilousPierProcessor()),
 		new RhythmicFactory(new RhythmicFactoryProcessor()),
-		new ObscuredAirfield(new ObscuredAirfieldProcessor())
+		new ObscuredAirfield(new ObscuredAirfieldProcessor()),
+		new LavaFlows(new LavaFlowsProcessor())
 	);
 
 	//needed for exec plugin to work
